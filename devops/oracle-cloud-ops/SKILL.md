@@ -1,7 +1,7 @@
 ---
 name: oracle-cloud-ops
 description: 用户问甲骨文云 OCI/oci/oci2 运维、部署或清退自托管服务时使用。
-version: 2.0.0
+version: 2.0.1
 author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
@@ -31,7 +31,7 @@ metadata:
 
 | 别名 | IP | SSH 端口 | 登录方式 | 角色 |
 | :--- | :--- | :--- | :--- | :--- |
-| `oci` / `oci2` / `oci-arm` | 129.153.89.114 | 59421 | `~/.ssh/id_ed25519` | 唯一在役：主站导航 + 证书，无其他自建服务 |
+| `oci` / `oci2` / `oci-arm` | 129.153.89.114 | 59421 | `~/.ssh/id_ed25519` | 唯一在役：主站导航 + `/meet/` 问卷容器 + 证书 |
 
 - **三个别名全部指向同一台**。退役重命名时保留旧别名（写在同一行 `Host oci oci2 oci-arm`），
   这样历史脚本、cron、笔记里的 `ssh oci2` 不会静默失效——比改名后逐个修引用更省事且不会漏。
@@ -212,8 +212,14 @@ find /opt/<site> -type f -exec chmod 644 {} \;
 | 服务 | 域名 | 后端 | 目录 |
 | :--- | :--- | :--- | :--- |
 | 主站导航 startpage | jhsweetheart.com / www | Nginx 直出静态 | /opt/startpage |
+| 慢慢认识你 问卷 | jhsweetheart.com/meet/ | 容器 `slowly-know-you-questionnaire-1`（node server.mjs）→ `127.0.0.1:3000` | /opt/slowly-know-you |
 
-- **当前只有主站一个站点，没有任何自建 Docker 容器**。曾经跑过 Gatus（8085）和步数托管台（18765），
+- **问卷服务 2026-11-01 上线，2026-11-29 实测在役**：compose 带 `read_only: true` + `cap_drop: ALL` +
+  `no-new-privileges:true`，端口只绑 `127.0.0.1:3000`；数据在卷 `slowly-know-you_questionnaire-data`
+  （每份回答一个独立 JSON）。入口由 `jhsweetheart-main.conf` 的 `location ^~ /meet/` 反代，
+  `/meet` 返回 301 补斜杠，www 访问会 301 回裸域；管理页 `/meet/admin` 需 `.env` 的 `ADMIN_TOKEN`（≥24 位）。
+  **它不占额外公网端口**——排查时别去 3000 上找公网监听，3000 只有 docker-proxy 在回环上。
+- **当前自建 Docker 容器只有问卷这一个**。曾经跑过 Gatus（8085）和步数托管台（18765），
   已连同容器、镜像、volume、站点配置、证书、iptables 放行、Cloudflare 记录一并清退。
   再看到这两个端口或 `jiemei.` / `gatus.` 子域的笔记，都是历史残渣。
 - 证书现在只剩一条链路：`/etc/ssl/oracle2/` 的 acme.sh 通配符。但**新增服务若用 certbot**，
