@@ -44,10 +44,13 @@ metadata:
    - **Duolingo 家庭套餐「邀请/欢迎加入」邮件属归档级**：实测按月度重复出现（2026-08-19、09-28、10-25、11-15 同一账号），是用户自己的共享套餐轮换，不是陌生人越权，勿当账号安全事件上报。
    - **招商银行「每日信用管家」（`ccsvc@message.cmbchina.com`）属周期性例行摘要**（实测按周/半月重复出现），无异常即归档不报；判据是正文金额与新增交易，不要仅凭「来自银行」升级为 P0。
    - **自有服务工单类自动通知（如 NodeMach「工单已自动关闭」）属归档级不报**：无待办、无金额变动。
+   - **Anytime Mailbox / Qwik Pack and Ship（`no-reply@anytimemailbox.com`）的「新邮件」「要求已执行完成」属自动通知/回执，归档级不报**：实测 2026-11-30 的 3294（1 封新信件入箱）与 3299（Mail #29977693 Shred Completed），DKIM/SPF/DMARC 全 pass、正文含「replies are not monitored」、无截止日期无待办；且 Joel 对同类「新邮件」长期不处理（2569 自 2026-09-24 起一直未读），说明其不构成需推送事项。
    - **Facebook 聚合通知（`notification@priority.facebookmail.com`）属归档级不报**：正文实为「N 条新通知」的批量摘要（实测 2026-10-16/10-24/11-01/11-11/11-28 均为同一模板，DKIM+SPF+DMARC 全 pass），即使标题写着「XX 向你发送了加好友请求」也不是对方直发，无截止日期，勿当 P1。
    - 实测判据：Microsoft 帐户安全邮件（「连接到 Microsoft 帐户的新应用」「检测到新登录」）若正文写明 `服务: Mail MCP` 且 IP 为自家 AT&T 家宽出口（108.241.86.178），即为本机 mail/outlook MCP 连接器登录，属归档级，**不报**；判据必须是正文里的服务名+IP，只看标题会误判成第三方授权。
 6. **静默**：当地 22:30–07:30 且无 P0，或本轮无任何新重要邮件时，逐字输出 `[SILENT]`（无引号、无解释、无空行）；非静默输出末行必须带累积 `已推送ID: …`，否则下轮会重复报同一封。
 7. **订阅/邀请类判据**：Apple「你的订阅即将到期」属自动续订例行通知（如全民K歌 ¥19/月），归档级不报；银行或厂商的网络研讨会邀约（如 iFAST 11-23  webinar）属营销，不报。判据是「有无异常或需动作」，不是「是否来自银行」。
+   - **Cloudflare Registrar「Reminder to keep your domain info up to date - <domain>」属 ICANN 年度 WHOIS 核对提醒，归档级不报**（实测 2026-12-01 的 Gmail 3311：正文列明注册人姓名/电话/南京地址，DKIM+SPF+DMARC 全 pass，并自述「If the information above is correct, you do not need to take any action」；域名 jhsweetheart.com 到期日 2027-03-31）。注意其正文含完整个人信息，简报与技能都不得复述地址、电话。
+   - **Google Play「规则更新」/「更正：…规则更新」属政策变更告知，无待办，归档级不报**。
 
 ## 验收
 
