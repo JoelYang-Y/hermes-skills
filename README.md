@@ -2,7 +2,7 @@
 
 Hermes Agent 个人技能库（procedural memory），由本机 `~/.hermes/skills` 同步而来，按分类组织。
 
-- 技能总数：**111**　分类数：**18**
+- 技能总数：**127**　分类数：**18**
 - 每个技能目录：`SKILL.md`（YAML frontmatter `name` / `description`）+ 可选 `references/` `scripts/` `templates/` `assets/`
 - 已排除：`.archive` 归档技能、`.curator_backups` 备份、运行时缓存（`.hub` / `.usage.json` 等）
 - 同步入口：`scripts/sync.sh`（rsync 镜像 + 重建本索引 + 提交推送）
@@ -71,7 +71,7 @@ Hermes Agent 个人技能库（procedural memory），由本机 `~/.hermes/skill
 | [oracle-cloud-ops](./devops/oracle-cloud-ops/SKILL.md) | 用户问甲骨文云 OCI/oci/oci2 运维、部署或清退自托管服务时使用。 |
 | [proxy-chain-diagnostics](./devops/proxy-chain-diagnostics/SKILL.md) | 用户问代理/翻墙/节点/DNS 污染/Telegram 连不上时使用，一键诊断 Surge 链路。 |
 | [pve-ops](./devops/pve-ops/SKILL.md) | 用户问 PVE 物理机 (10.0.0.4)/LXC/虚拟机/企业源/体检优化时使用。 |
-| [server-readonly-inspection](./devops/server-readonly-inspection/SKILL.md) | 对已确认的三台自有服务器做固定只读健康巡检时使用；只通过白名单脚本，不接受任意命令，不执行修复。 |
+| [server-readonly-inspection](./devops/server-readonly-inspection/SKILL.md) | 对已确认的两台自有服务器做固定只读健康巡检时使用；只通过白名单脚本，不接受任意命令，不执行修复。 |
 | [site-egress-check](./devops/site-egress-check/SKILL.md) | 查网站出口IP/走哪个节点时用 Surge API 脚本（paypal.com 出口检测）。 |
 | [surge-config-operations](./devops/surge-config-operations/SKILL.md) | 用户问 Surge UDP/QUIC/MASQUE 节点配置或 SubStore 批量参数时使用。 |
 | [vps-ops](./devops/vps-ops/SKILL.md) | 用户问搬瓦工 VPS/节点/AnyTLS/s-ui/1Panel 时使用，密码方式管理 VPS。 |
@@ -254,12 +254,28 @@ Hermes Agent 个人技能库（procedural memory），由本机 `~/.hermes/skill
 | 技能 | 描述 |
 |---|---|
 | [adguardhome-doh-deploy](./adguardhome-doh-deploy/SKILL.md) | Deploy AdGuard Home with public DoH/DoT behind a reverse proxy (openresty or nginx) using a shared Let's Encrypt certificate. Covers container port mapping, AGH TLS settings, reverse-proxy vhost for both UI and DoH endpoint, anti-scanner random paths, and the `Root YR` intermediate cert gotcha that breaks nginx upstream verification. |
+| [design-md](./design-md/SKILL.md) | Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files |
+| [enhance-prompt](./enhance-prompt/SKILL.md) | Transforms vague UI ideas into polished, Stitch-optimized prompts. Enhances specificity, adds UI/UX keywords, injects design system context, and structures output for better generation results. |
 | [file-image-pdf-processing](./file-image-pdf-processing/SKILL.md) | 处理 Telegram 或本地文件、图片、PDF，提取内容或识别扫描页时使用；文本层优先，按需原生视觉，禁止自动装依赖和收费云 OCR。 |
 | [hermes-desktop-plugins](./hermes-desktop-plugins/SKILL.md) | Write desktop app plugins that add UI panes and commands. |
 | [hermes-telegram-voice](./hermes-telegram-voice/SKILL.md) | Auto TTS for Telegram — MiniMax primary, Edge TTS fallback on exhaustion, midnight quota reset. Fully transparent to users. |
 | [hermes-themes](./hermes-themes/SKILL.md) | Author a Hermes color theme that skins every surface. |
 | [hybrid-memory-sidecar](./hybrid-memory-sidecar/SKILL.md) | Diagnose, fix, and schedule maintenance for the Hermes `hybrid` custom memory plugin — TF-IDF sidecar drift, shebang-vs-Python-version crashes in cron scripts, FTS5↔memories sync, and WAL growth. Trigger when `~/.hermes/hybrid_memory.db.tfidf.json` mtime is old while `memories` table grows, when `hybrid_health.py` TypeErrors on launch, when ghost df or unmatched n_docs shows up in health, or when first enabling the hybrid plugin. |
+| [react-vite-dashboard](./react-vite-dashboard/SKILL.md) | Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem). |
+| [remotion](./remotion/SKILL.md) | Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays |
+| [shadcn-ui](./shadcn-ui/SKILL.md) | Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices. |
+| [site-md](./site-md/SKILL.md) | Analyze a project description or site requirements and synthesize a project constitution into SITE.md for the Stitch Build Loop |
 | [skill-curation](./skill-curation/SKILL.md) | 需要将已经验证的方法论、维护操作或重复工作沉淀成可复用 Skill 时使用；先提出草案，再申请本次写入批准。 |
+| [stitch-loop](./stitch-loop/SKILL.md) | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern |
+| [stitch::code-to-design](./stitch-code-to-design/SKILL.md) | >- |
+| [stitch::extract-design-md](./stitch-extract-design-md/SKILL.md) | >- |
+| [stitch::extract-static-html](./stitch-extract-static-html/SKILL.md) | >- |
+| [stitch::generate-design](./stitch-generate-design/SKILL.md) | >- |
+| [stitch::manage-design-system](./stitch-manage-design-system/SKILL.md) | >- |
+| [stitch::react-components](./stitch-react-components/SKILL.md) | >- |
+| [stitch::react-native](./stitch-react-native/SKILL.md) | >- |
+| [stitch::upload-to-stitch](./stitch-upload-to-stitch/SKILL.md) | >- |
+| [taste-design](./taste-design/SKILL.md) | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance. |
 | [yuanbao](./yuanbao/SKILL.md) | Yuanbao (元宝) groups: @mention users, query info/members. |
 
 ---
